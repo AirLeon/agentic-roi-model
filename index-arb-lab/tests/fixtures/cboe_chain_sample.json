@@ -1,0 +1,17 @@
+{"timestamp": "2024-01-05 16:59:58", "symbol": "XYZ", "data": {
+  "symbol": "XYZ", "current_price": 100.5, "close": 100.5, "last_trade_time": "2024-01-05T16:00:00", "iv30": 25.1,
+  "options": [
+    {"option": "XYZ240216C00100000", "bid": 3.9, "ask": 4.1, "iv": 0.25, "delta": 0.55, "gamma": 0.04, "vega": 0.13,
+     "theta": -0.04, "open_interest": 1200.0, "volume": 310.0, "last_trade_price": 4.0},
+    {"option": "XYZ240216P00100000", "bid": 3.0, "ask": 3.2, "iv": 0.26, "delta": -0.45, "gamma": 0.04, "vega": 0.13,
+     "theta": -0.03, "open_interest": 900.0, "volume": 120.0},
+    {"option": "XYZ240216C00105000", "bid": 0.0, "ask": 0.0, "iv": 0.0, "delta": 0.0, "vega": 0.0,
+     "open_interest": 0.0, "volume": 0.0},
+    {"option": "XYZ240216P00095000", "bid": 1.2, "ask": null, "iv": 0.29, "delta": -0.24, "vega": 0.1,
+     "open_interest": null},
+    {"option": "BRKB240315C00362500", "bid": "5.5", "ask": "5.9", "iv": 0.18, "delta": 0.5, "vega": 0.5,
+     "open_interest": 10, "volume": 1},
+    {"option": "garbage", "bid": 1.0, "ask": 2.0},
+    {"bid": 1.0, "ask": 2.0},
+    null
+  ]}}

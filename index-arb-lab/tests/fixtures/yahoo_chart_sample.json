@@ -1,0 +1,19 @@
+{"chart": {"result": [{
+  "meta": {"currency": "USD", "symbol": "AAPL", "exchangeName": "NMS", "instrumentType": "EQUITY",
+           "gmtoffset": -18000, "timezone": "EST", "regularMarketPrice": 187.0, "dataGranularity": "1d", "range": "5d"},
+  "timestamp": [1704205800, 1704292200, 1704378600, 1704465000, 1704724200],
+  "events": {
+    "dividends": {"1704378600": {"amount": 0.24, "date": 1704378600}},
+    "splits": {"1704292200": {"date": 1704292200, "numerator": 4, "denominator": 1, "splitRatio": "4:1"}}
+  },
+  "indicators": {
+    "quote": [{
+      "open":   [187.15, 184.22, 182.15, null, 182.09],
+      "high":   [188.44, 185.88, 183.09, null, 185.60],
+      "low":    [183.89, 183.43, 180.88, null, 181.50],
+      "close":  [185.64, 184.25, 181.91, null, 185.56],
+      "volume": [82488700, 58414500, 71983600, null, 59144500]
+    }],
+    "adjclose": [{"adjclose": [184.94, 183.55, 181.46, null, 185.10]}]
+  }
+}], "error": null}}
