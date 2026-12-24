@@ -1,0 +1,1 @@
+{"title": "Market state at the last close", "description": "Volatility and rate measures at the last data date of the scan.", "source": {"kind": "file", "url": "/_blob/fe32439265c3ba8ab546615ba3f868e2", "name": "market.csv", "format": "csv"}, "updated": {"at": "2026-12-24T20:29:29Z", "by": "Claude"}, "fixed": true}

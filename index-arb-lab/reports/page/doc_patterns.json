@@ -1,0 +1,1 @@
+{"title": "Pattern books, live scan", "description": "Walk-forward results for each pattern book that could run on free daily data.", "source": {"kind": "file", "url": "/_blob/ca6b853c22d33e5f40ee0ec589f6be04", "name": "patterns.csv", "format": "csv"}, "updated": {"at": "2026-12-24T20:29:29Z", "by": "Claude"}, "fixed": true}

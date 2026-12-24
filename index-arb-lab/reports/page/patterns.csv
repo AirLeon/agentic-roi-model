@@ -1,0 +1,7 @@
+pattern,panel,net_sharpe_gated,net_sharpe_raw,net_sharpe_raw_2x_costs,gross_sharpe,dsr_gated,pbo,trials,candidate_trials,keys_evaluated,keys_traded,status
+lead_lag,equity,-0.34,-0.24,-0.35,0.21,0.005,0.56,5,360,72,12,All 20 listed names; book loses net
+residual_reversion,equity,0.00,-0.63,-1.22,-0.31,0.018,0.44,5,495,99,0,No key passes the gate; raw book loses net
+sparse_basket_arb,equity,-0.23,0.29,0.48,0.40,0.006,0.31,6,6,1,1,Refused: static weights
+vrp_index_hedged,vol,-0.40,-0.45,-0.71,0.11,0.002,0.35,5,25,5,2,Below cost on all 5 names
+dispersion,vol,0.08,0.08,-0.79,0.88,0.026,0.74,5,25,5,5,Refused: static weights; 5 names only
+implied_corr_timing,vol,0.09,0.12,-0.90,1.14,0.026,0.22,5,5,1,1,Refused: static weights; 5 names only

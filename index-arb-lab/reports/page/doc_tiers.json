@@ -1,0 +1,1 @@
+{"title": "Tier counts, all tested pairs", "description": "How many of the tested pairs landed in each tier, and the best Deflated Sharpe against its gate.", "source": {"kind": "file", "url": "/_blob/28b1a996d6b50a632998fc4f37966c50", "name": "tiers.csv", "format": "csv"}, "updated": {"at": "2026-12-24T20:29:29Z", "by": "Claude"}, "fixed": true}

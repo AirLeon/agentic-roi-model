@@ -1,0 +1,11 @@
+measure,last,context
+Regime detector,stressed,"Stress score 0.77 against a 0.75 threshold. Crisis from 2026-11-23 to 2026-12-01, stressed since 2026-12-02"
+S&P 500,7349.16,"+6.3% over 20 sessions, 6.0% below the 1 year high; 20 day realized vol 26.6%"
+VIX,17.00,"43rd percentile of 5 years; peak 35.89 on 2026-11-20. Implied is 9.6 points below 20 day realized"
+VIX3M,19.89,48th percentile
+VIX3M / VIX,1.17,"Contango, 73rd percentile. Inverted on 10 of the last 60 sessions"
+VIX9D,14.83,0.87 of VIX; 60 day range 11.3 to 40.7
+DSPX,34.43,"60th percentile of its history, 24th percentile of the last year, falling"
+SKEW,150.70,81st percentile; up from 135.6 on 2026-12-15
+VVIX,87.38,26th percentile; 60 day high 138.0
+13 week bill,4.39%,Continuous rate used for carry

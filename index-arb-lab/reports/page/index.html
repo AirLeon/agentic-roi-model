@@ -1,0 +1,402 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .ia { display: flex; flex-direction: column; gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); max-width: 1180px; margin: 0 auto; }
+  .ia-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .ia-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .ia-lede { margin: 0; max-width: 70ch; line-height: 1.5; }
+  .ia-meta { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .ia-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .ia-sub { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 80ch; line-height: 1.45; }
+  .ia-section { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+  .ia-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .ia-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+  .ia-tile-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .ia-tile-num { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .ia-tile-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.4; }
+  .ia-tile-stripe { border-left: 3px solid var(--color-border-line); }
+  .ia-tile-stripe.ia-bad { border-left-color: var(--color-bad); }
+  .ia-tile-stripe.ia-warn { border-left-color: var(--color-warn); }
+  .ia-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+  .ia-chart { position: relative; min-height: 220px; }
+  .ia-chart svg { display: block; width: 100%; }
+  .ia-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
+  .ia-chart text.ia-name { fill: var(--color-fg); }
+  .ia-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); line-height: 1.45; max-width: 240px; z-index: 2; }
+  .ia-tip b { font-weight: var(--cds-font-weight-medium); }
+  .ia-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; padding: 0; list-style: none; }
+  .ia-legend li { display: flex; align-items: center; gap: 6px; }
+  .ia-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; background: var(--cds-chart-muted); }
+  .ia-tablewrap { overflow-x: auto; }
+  .ia-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-caption); }
+  .ia-table th, .ia-table td { padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); text-align: left; vertical-align: top; white-space: nowrap; }
+  .ia-table td.ia-wrap, .ia-table th.ia-wrap { white-space: normal; min-width: 220px; }
+  .ia-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .ia-table .ia-num { text-align: right; }
+  .ia-sort { all: unset; cursor: pointer; color: inherit; font: inherit; border-bottom: 1px dotted var(--color-fg-muted); }
+  .ia-sort:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .ia-sort[aria-pressed="true"] { color: var(--color-fg); border-bottom-style: solid; }
+  .ia-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); }
+  .ia-pill.ia-s-watch { border-color: var(--color-ok); color: var(--color-ok); }
+  .ia-pill.ia-s-weak { border-color: var(--color-warn); color: var(--color-warn); }
+  .ia-pill.ia-s-noise { color: var(--color-fg-muted); }
+  .ia-flags { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px var(--cds-gap-lg); margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .ia-flags div { display: flex; gap: 8px; }
+  .ia-flags dt { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); min-width: 1.2em; }
+  .ia-flags dd { margin: 0; }
+  .ia-msg { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; }
+  .ia-foot { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; max-width: 90ch; margin: 0; }
+</style>
+
+<div class="ia">
+  <header class="ia-head" id="summary">
+    <h1 class="ia-title">Index-arb candidate scan</h1>
+    <p class="ia-lede">Of <b data-draw="n-total" data-source="tiers" data-field="total" data-row="0">—</b> stock and pattern pairs tested, <b data-draw="n-promoted" data-source="tiers" data-field="promoted" data-row="0">—</b> passed the promotion gates. The 20 listed below are the best of the rest, and after stress checks only <b data-draw="n-watch-clean" data-source="review" data-field="count" data-where="status=WATCH">—</b> keep a clean watch status. Treat the list as a measurement queue. None of it is a trade.</p>
+    <p class="ia-meta">Walk-forward backtest on about 5 years of daily data, net of modeled costs at 1m USD per name. Data through <span data-draw="asof" data-source="candidates" data-field="asof" data-row="0">—</span>.</p>
+  </header>
+
+  <section class="ia-tiles" id="tiers" aria-label="Tier counts across all tested pairs">
+    <div class="ia-card ia-tile-stripe ia-bad" id="tile-promoted" data-embeddable>
+      <span class="ia-tile-label">Promoted</span>
+      <span class="ia-tile-num dash-skeleton" data-draw="t-promoted" data-source="tiers" data-field="promoted" data-row="0">—</span>
+      <span class="ia-tile-note">Passed the false-discovery step and the Deflated Sharpe gate</span>
+    </div>
+    <div class="ia-card ia-tile-stripe ia-warn" id="tile-watch">
+      <span class="ia-tile-label">Watch</span>
+      <span class="ia-tile-num dash-skeleton" data-draw="t-watch" data-source="tiers" data-field="watch" data-row="0">—</span>
+      <span class="ia-tile-note">Positive net result out of sample, gates not passed</span>
+    </div>
+    <div class="ia-card ia-tile-stripe" id="tile-below">
+      <span class="ia-tile-label">Below cost</span>
+      <span class="ia-tile-num dash-skeleton" data-draw="t-below" data-source="tiers" data-field="below_cost" data-row="0">—</span>
+      <span class="ia-tile-note">Loses money once costs are charged</span>
+    </div>
+    <div class="ia-card ia-tile-stripe" id="tile-refused">
+      <span class="ia-tile-label">Refused</span>
+      <span class="ia-tile-num dash-skeleton" data-draw="t-refused" data-source="tiers" data-field="refused" data-row="0">—</span>
+      <span class="ia-tile-note">Used today's index weights on past dates</span>
+    </div>
+    <div class="ia-card ia-tile-stripe ia-bad" id="tile-dsr">
+      <span class="ia-tile-label">Best Deflated Sharpe</span>
+      <span class="ia-tile-num dash-skeleton" data-draw="t-dsr" data-source="tiers" data-field="best_dsr" data-row="0">—</span>
+      <span class="ia-tile-note">Gate is <span data-draw="t-gate" data-source="tiers" data-field="dsr_gate" data-row="0">—</span>. Deflated Sharpe is the chance the result beats luck after counting every trial</span>
+    </div>
+  </section>
+
+  <section class="ia-grid2">
+    <div class="ia-card" id="sharpe-by-name" data-embeddable>
+      <h2 class="ia-h2">Net Sharpe of the 20 listed names, out of sample</h2>
+      <p class="ia-sub">All 20 are the lead-lag pattern: the stock against an index future hedge. Color shows the status after stress checks.</p>
+      <ul class="ia-legend">
+        <li><span class="ia-swatch" data-status="WATCH"></span>Watch</li>
+        <li><span class="ia-swatch" data-status="WATCH_WEAK"></span>Watch, weak</li>
+        <li><span class="ia-swatch" data-status="NOISE_LIKELY"></span>Noise likely</li>
+      </ul>
+      <div class="ia-chart dash-skeleton" data-draw="sharpe-chart" data-source="candidates"></div>
+    </div>
+    <div class="ia-card" id="pattern-books" data-embeddable>
+      <h2 class="ia-h2">Each pattern's book: gross against net Sharpe</h2>
+      <p class="ia-sub">A pattern's book trades every name it covers. Costs turn four small gross edges negative, and doubling costs sinks all but one book, which is refused for using today's index weights.</p>
+      <ul class="ia-legend">
+        <li><span class="ia-swatch" data-series="0"></span>Gross</li>
+        <li><span class="ia-swatch" data-series="1"></span>Net of costs</li>
+        <li><span class="ia-swatch" data-series="2"></span>Net at double costs</li>
+      </ul>
+      <div class="ia-chart dash-skeleton" data-draw="pattern-chart" data-source="patterns"></div>
+    </div>
+  </section>
+
+  <section class="ia-section" id="candidates-section">
+    <h2 class="ia-h2">The 20 listed candidates</h2>
+    <p class="ia-sub">Select a column heading to sort. Direction is the signal at the last close and has already expired. Capacity is the capital a name can take at 2% of its daily volume.</p>
+    <div class="ia-tablewrap">
+      <table class="ia-table" id="candidates-table" data-source="candidates" data-row-key="ticker">
+        <thead>
+          <tr>
+            <th class="ia-num" data-field="rank"><button class="ia-sort" data-col="rank" data-kind="n" aria-pressed="true">Rank</button></th>
+            <th data-field="ticker"><button class="ia-sort" data-col="ticker" data-kind="s" aria-pressed="false">Ticker</button></th>
+            <th data-field="sector"><button class="ia-sort" data-col="sector" data-kind="s" aria-pressed="false">Sector</button></th>
+            <th data-field="reviewed_status"><button class="ia-sort" data-col="reviewed_status" data-kind="s" aria-pressed="false">After review</button></th>
+            <th data-field="direction_text">Direction</th>
+            <th class="ia-num" data-field="net_sharpe_oos"><button class="ia-sort" data-col="net_sharpe_oos" data-kind="n" aria-pressed="false">Net Sharpe</button></th>
+            <th class="ia-num" data-field="dsr"><button class="ia-sort" data-col="dsr" data-kind="n" aria-pressed="false">Deflated Sharpe</button></th>
+            <th class="ia-num" data-field="active_days"><button class="ia-sort" data-col="active_days" data-kind="n" aria-pressed="false">Active days</button></th>
+            <th class="ia-num" data-field="cost_share_of_gross"><button class="ia-sort" data-col="cost_share_of_gross" data-kind="n" aria-pressed="false">Cost share of gross</button></th>
+            <th class="ia-num" data-field="net_bps_ex_best3_days"><button class="ia-sort" data-col="net_bps_ex_best3_days" data-kind="n" aria-pressed="false">Net bps without best 3 days</button></th>
+            <th class="ia-num" data-field="capacity_usd"><button class="ia-sort" data-col="capacity_usd" data-kind="n" aria-pressed="false">Capacity</button></th>
+            <th data-field="flags">Flags</th>
+          </tr>
+        </thead>
+        <tbody data-draw="cand-body"></tbody>
+      </table>
+    </div>
+    <dl class="ia-flags" id="flag-key">
+      <div><dt>T</dt><dd>Fewer than 30 active days, so no usable p-value</dd></div>
+      <div><dt>H</dt><dd>Lost money in one half of the test window</dd></div>
+      <div><dt>O</dt><dd>Evidence comes from one half of the window only</dd></div>
+      <div><dt>R</dt><dd>Flat or negative in the last 250 sessions</dd></div>
+      <div><dt>C</dt><dd>Costs take 40% or more of the gross result</dd></div>
+      <div><dt>K</dt><dd>Zero or negative without its best 3 days</dd></div>
+      <div><dt>E</dt><dd>Half or more earned around the 20 November 2026 selloff</dd></div>
+    </dl>
+    <p class="ia-sub">One or two flags move a name to Watch, weak. Three or more, or a result that depends on a single day, move it to Noise likely.</p>
+  </section>
+
+  <section class="ia-section" id="patterns-section">
+    <h2 class="ia-h2">Every pattern that could be run on free daily data</h2>
+    <p class="ia-sub">Gated means only the names that earned a place on earlier data are traded. PBO is the probability of backtest overfitting: above 0.5 means the best setting in sample tends to disappoint out of sample.</p>
+    <div class="ia-tablewrap">
+      <table class="ia-table" id="patterns-table" data-source="patterns" data-row-key="pattern">
+        <thead>
+          <tr>
+            <th data-field="pattern">Pattern</th>
+            <th data-field="panel">Data panel</th>
+            <th class="ia-num" data-field="gross_sharpe">Gross Sharpe</th>
+            <th class="ia-num" data-field="net_sharpe_raw">Net Sharpe</th>
+            <th class="ia-num" data-field="net_sharpe_gated">Net Sharpe, gated</th>
+            <th class="ia-num" data-field="dsr_gated">Deflated Sharpe</th>
+            <th class="ia-num" data-field="pbo">PBO</th>
+            <th class="ia-num" data-field="keys_evaluated">Names tested</th>
+            <th class="ia-wrap" data-field="status">Outcome</th>
+          </tr>
+        </thead>
+        <tbody data-draw="pat-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ia-section" id="unmeasured">
+    <h2 class="ia-h2">What free daily data could not measure</h2>
+    <p class="ia-sub">Six of the twelve patterns have no result at all. These are the more likely places to find an edge, and each needs data this run did not have.</p>
+    <div class="ia-tablewrap">
+      <table class="ia-table">
+        <thead><tr><th>Pattern</th><th class="ia-wrap">Why it was not measured</th><th class="ia-wrap">Data that unlocks it</th></tr></thead>
+        <tbody>
+          <tr><td>Futures basis</td><td class="ia-wrap">The free futures bar closes after the cash close, so a daily basis is timing noise</td><td class="ia-wrap">Synchronized intraday quotes for the future, the ETF and the cash index</td></tr>
+          <tr><td>ETF premium to NAV</td><td class="ia-wrap">No history of published net asset value</td><td class="ia-wrap">Intraday ETF quotes against indicative NAV</td></tr>
+          <tr><td>Index rebalance</td><td class="ia-wrap">No feed of index adds and deletes</td><td class="ia-wrap">Event calendar with announce and effective dates</td></tr>
+          <tr><td>Parity and borrow</td><td class="ia-wrap">No call and put quotes at the same strike</td><td class="ia-wrap">Option chains, borrow fees, dividend schedule</td></tr>
+          <tr><td>Earnings vol</td><td class="ia-wrap">No earnings calendar with history</td><td class="ia-wrap">Earnings dates and option chains around them</td></tr>
+          <tr><td>Skew</td><td class="ia-wrap">No history of option skew</td><td class="ia-wrap">Option chains with wings for stocks and the index</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ia-section" id="market-state">
+    <h2 class="ia-h2">Market state at the last close</h2>
+    <p class="ia-sub">The market was a month past a volatility shock. The listed names earned most of their result in sessions that followed a stressed close, so the list is a picture of that episode more than of a standing edge.</p>
+    <div class="ia-tablewrap">
+      <table class="ia-table" id="market-table" data-source="market" data-row-key="measure">
+        <thead><tr><th data-field="measure">Measure</th><th class="ia-num" data-field="last">Last</th><th class="ia-wrap" data-field="context">Context</th></tr></thead>
+        <tbody data-draw="mkt-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="ia-foot">Research output from backtests. It is not investment advice and it implies no profit. Sharpe is annualized return over volatility; out of sample means measured on data the settings were not chosen on.</p>
+</div>
+
+<script>
+  const STATUS = {
+    WATCH: {label: 'Watch', cls: 'ia-s-watch'},
+    WATCH_WEAK: {label: 'Watch, weak', cls: 'ia-s-weak'},
+    NOISE_LIKELY: {label: 'Noise likely', cls: 'ia-s-noise'},
+  };
+  const statusColor = (s) => s === 'WATCH' ? dash.colors[0] : s === 'WATCH_WEAK' ? dash.colors[1] : 'var(--cds-chart-muted)';
+  const f2 = d3.format('.2f'), f0 = d3.format(',.0f'), pct = d3.format('.0%');
+  const money = (v) => v >= 1e6 ? '$' + d3.format('.1f')(v / 1e6) + 'M' : '$' + d3.format('.0f')(v / 1e3) + 'K';
+  const num = (v) => (v === null || v === undefined || v === '') ? NaN : +v;
+
+  dash.calc('review', {
+    inputs: ['candidates'],
+    title: 'Listed names by status after stress checks',
+    description: 'Counts the 20 listed candidates in each reviewed status.',
+    fn: (candidates) => ['WATCH', 'WATCH_WEAK', 'NOISE_LIKELY'].map((status) => ({
+      status, count: candidates.filter((row) => row.reviewed_status === status).length,
+    })),
+  });
+
+  // Single figures: one cell of one source each.
+  const figure = (name, source, pick, fmt) => dash.draw(name, (el) => {
+    const s = dash.data(source);
+    el.classList.toggle('dash-skeleton', s.status === 'loading');
+    const v = s.status === 'ok' ? pick(s.data) : undefined;
+    el.textContent = (v === undefined || v === null || v === '') ? '—' : fmt(v);
+  });
+  const tier = (rows) => rows[0] || {};
+  figure('n-total', 'tiers', (r) => tier(r).total, (v) => f0(+v));
+  figure('n-promoted', 'tiers', (r) => tier(r).promoted, (v) => f0(+v));
+  figure('n-watch-clean', 'review', (r) => (r.find((x) => x.status === 'WATCH') || {}).count, (v) => f0(+v));
+  figure('asof', 'candidates', (r) => (r[0] || {}).asof, (v) => d3.utcFormat('%-d %B %Y')(new Date(v)));
+  figure('t-promoted', 'tiers', (r) => tier(r).promoted, (v) => f0(+v));
+  figure('t-watch', 'tiers', (r) => tier(r).watch, (v) => f0(+v));
+  figure('t-below', 'tiers', (r) => tier(r).below_cost, (v) => f0(+v));
+  figure('t-refused', 'tiers', (r) => tier(r).refused, (v) => f0(+v));
+  figure('t-dsr', 'tiers', (r) => tier(r).best_dsr, (v) => f2(+v));
+  figure('t-gate', 'tiers', (r) => tier(r).dsr_gate, (v) => f2(+v));
+
+  // Legend swatches take the chart colors.
+  document.querySelectorAll('.ia-swatch[data-status]').forEach((el) => { el.style.background = statusColor(el.dataset.status); });
+  document.querySelectorAll('.ia-swatch[data-series]').forEach((el) => { el.style.background = dash.colors[+el.dataset.series]; });
+
+  const message = (el, s) => {
+    const p = document.createElement('p');
+    p.className = 'ia-msg';
+    p.textContent = s.status === 'error' ? 'This part could not load.' : '—';
+    el.replaceChildren(p);
+  };
+
+  const tooltip = (box) => {
+    const tip = d3.select(box).append('div').attr('class', 'ia-tip').style('display', 'none');
+    return {
+      show(event, lines) {
+        tip.style('display', 'block').selectAll('div').data(lines).join('div')
+          .each(function (d, i) { const n = d3.select(this); n.text(''); n.append(i === 0 ? 'b' : 'span').text(d); });
+        const r = box.getBoundingClientRect(), w = tip.node().offsetWidth, h = tip.node().offsetHeight;
+        let x = event.clientX - r.left + 12, y = event.clientY - r.top + 12;
+        if (x + w > r.width) x = Math.max(0, event.clientX - r.left - w - 12);
+        if (y + h > r.height) y = Math.max(0, event.clientY - r.top - h - 12);
+        tip.style('left', x + 'px').style('top', y + 'px');
+      },
+      hide() { tip.style('display', 'none'); },
+    };
+  };
+
+  dash.draw('sharpe-chart', (el) => {
+    const s = dash.data('candidates');
+    el.classList.toggle('dash-skeleton', s.status === 'loading');
+    if (s.status !== 'ok' || !s.data.length) { message(el, s); return; }
+    const rows = s.data.map((r) => ({ticker: r.ticker, status: r.reviewed_status, sharpe: num(r.net_sharpe_oos), days: num(r.active_days), dsr: num(r.dsr), flags: r.flags, sector: r.sector}))
+      .filter((r) => isFinite(r.sharpe)).sort((a, b) => d3.descending(a.sharpe, b.sharpe));
+    el.replaceChildren();
+    const W = Math.max(260, el.clientWidth || 480), rowH = 22, top = 6, bottom = 28;
+    const H = top + rows.length * rowH + bottom;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Bar chart of out of sample net Sharpe for the 20 listed names, colored by status after stress checks');
+    const names = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'ia-name').text((d) => d.ticker);
+    const left = d3.max(names.nodes(), (n) => n.getComputedTextLength()) + 10, right = 40;
+    const x = d3.scaleLinear().domain([Math.min(0, d3.min(rows, (d) => d.sharpe)), d3.max(rows, (d) => d.sharpe)]).nice().range([left, W - right]);
+    const y = (i) => top + i * rowH;
+    names.attr('x', left - 8).attr('y', (d, i) => y(i) + rowH / 2).attr('text-anchor', 'end').attr('dominant-baseline', 'central');
+    const ticks = x.ticks(Math.max(2, Math.floor((W - left - right) / 70)));
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', x).attr('x2', x).attr('y1', top).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', x).attr('y', H - bottom + 16).attr('text-anchor', 'middle').text((d) => f2(d));
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-axis)');
+    const tip = tooltip(el);
+    const g = svg.append('g').selectAll('g').data(rows).join('g');
+    g.append('rect').attr('x', (d) => Math.min(x(0), x(d.sharpe))).attr('y', (d, i) => y(i) + 4).attr('height', rowH - 8)
+      .attr('width', (d) => Math.max(1, Math.abs(x(d.sharpe) - x(0)))).attr('rx', 2).style('fill', (d) => statusColor(d.status));
+    g.append('text').attr('x', (d) => x(Math.max(0, d.sharpe)) + 5).attr('y', (d, i) => y(i) + rowH / 2).attr('dominant-baseline', 'central').text((d) => f2(d.sharpe));
+    g.append('rect').attr('x', 0).attr('width', W).attr('y', (d, i) => y(i)).attr('height', rowH).style('fill', 'transparent')
+      .on('pointermove', (event, d) => tip.show(event, [d.ticker + ', ' + d.sector, 'Net Sharpe ' + f2(d.sharpe), 'Deflated Sharpe ' + f2(d.dsr), f0(d.days) + ' active days', 'Status: ' + (STATUS[d.status] || {label: d.status}).label, 'Flags: ' + d.flags]))
+      .on('pointerleave', () => tip.hide());
+  });
+
+  dash.draw('pattern-chart', (el) => {
+    const s = dash.data('patterns');
+    el.classList.toggle('dash-skeleton', s.status === 'loading');
+    if (s.status !== 'ok' || !s.data.length) { message(el, s); return; }
+    const series = [['Gross', 'gross_sharpe'], ['Net of costs', 'net_sharpe_raw'], ['Net at double costs', 'net_sharpe_raw_2x_costs']];
+    const rows = s.data.map((r) => ({pattern: r.pattern, status: r.status, vals: series.map(([, k]) => num(r[k]))}));
+    el.replaceChildren();
+    const W = Math.max(260, el.clientWidth || 480), rowH = 34, top = 6, bottom = 28;
+    const H = top + rows.length * rowH + bottom;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Dot chart comparing gross Sharpe, net Sharpe and net Sharpe at double costs for each of six pattern books');
+    const names = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'ia-name').text((d) => d.pattern.replace(/_/g, ' '));
+    const left = Math.min(W * 0.45, d3.max(names.nodes(), (n) => n.getComputedTextLength()) + 12), right = 16;
+    const all = rows.flatMap((d) => d.vals).filter(isFinite);
+    const x = d3.scaleLinear().domain([Math.min(0, d3.min(all)), Math.max(0, d3.max(all))]).nice().range([left, W - right]);
+    const cy = (i) => top + i * rowH + rowH / 2;
+    names.attr('x', left - 10).attr('y', (d, i) => cy(i)).attr('text-anchor', 'end').attr('dominant-baseline', 'central');
+    const ticks = x.ticks(Math.max(2, Math.floor((W - left - right) / 70)));
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', x).attr('x2', x).attr('y1', top).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', x).attr('y', H - bottom + 16).attr('text-anchor', 'middle').text((d) => f2(d));
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-axis)');
+    const tip = tooltip(el);
+    const g = svg.append('g').selectAll('g').data(rows).join('g');
+    g.append('line').attr('x1', (d) => x(d3.min(d.vals))).attr('x2', (d) => x(d3.max(d.vals))).attr('y1', (d, i) => cy(i)).attr('y2', (d, i) => cy(i)).style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 2);
+    g.each(function (d, i) {
+      d3.select(this).selectAll('circle').data(d.vals).join('circle').attr('cx', (v) => x(v)).attr('cy', cy(i)).attr('r', 5)
+        .style('fill', (v, j) => dash.colors[j]).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+    });
+    g.append('rect').attr('x', 0).attr('width', W).attr('y', (d, i) => cy(i) - rowH / 2).attr('height', rowH).style('fill', 'transparent')
+      .on('pointermove', (event, d) => tip.show(event, [d.pattern.replace(/_/g, ' ')].concat(series.map(([label], j) => label + ' ' + f2(d.vals[j])), [d.status])))
+      .on('pointerleave', () => tip.hide());
+  });
+
+  // Candidates table: sortable.
+  window.iaSort = {col: 'rank', kind: 'n', dir: 1};
+  document.querySelectorAll('.ia-sort').forEach((btn) => btn.addEventListener('click', () => {
+    const st = window.iaSort, col = btn.dataset.col;
+    if (st.col === col) st.dir = -st.dir; else { st.col = col; st.kind = btn.dataset.kind; st.dir = (btn.dataset.kind === 'n' && col !== 'rank') ? -1 : 1; }
+    document.querySelectorAll('.ia-sort').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    dash.draw('cand-body');
+  }));
+
+  const cell = (tr, text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; };
+  const failRow = (el, s, span) => {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = span; td.className = 'ia-msg';
+    td.textContent = s.status === 'error' ? 'This table could not load.' : s.status === 'loading' ? 'Loading' : '—';
+    tr.appendChild(td); el.replaceChildren(tr);
+  };
+
+  dash.draw('cand-body', (el) => {
+    const s = dash.data('candidates');
+    if (s.status !== 'ok') { failRow(el, s, 12); return; }
+    const st = window.iaSort;
+    const rows = s.data.slice().sort((a, b) => st.dir * (st.kind === 'n' ? d3.ascending(num(a[st.col]), num(b[st.col])) : d3.ascending(String(a[st.col]), String(b[st.col]))));
+    el.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.ticker);
+      cell(tr, r.rank, 'ia-num');
+      cell(tr, r.ticker);
+      cell(tr, r.sector);
+      const td = cell(tr, ''), pill = document.createElement('span'), meta = STATUS[r.reviewed_status] || {label: r.reviewed_status, cls: ''};
+      pill.className = 'ia-pill ' + meta.cls; pill.textContent = meta.label; td.appendChild(pill);
+      cell(tr, r.direction_text);
+      cell(tr, f2(num(r.net_sharpe_oos)), 'ia-num');
+      cell(tr, f2(num(r.dsr)), 'ia-num');
+      cell(tr, f0(num(r.active_days)), 'ia-num');
+      cell(tr, pct(num(r.cost_share_of_gross)), 'ia-num');
+      cell(tr, f0(num(r.net_bps_ex_best3_days)), 'ia-num');
+      cell(tr, money(num(r.capacity_usd)), 'ia-num');
+      cell(tr, r.flags);
+      return tr;
+    }));
+  });
+
+  dash.draw('pat-body', (el) => {
+    const s = dash.data('patterns');
+    if (s.status !== 'ok') { failRow(el, s, 9); return; }
+    el.replaceChildren(...s.data.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.pattern);
+      cell(tr, r.pattern);
+      cell(tr, r.panel);
+      cell(tr, f2(num(r.gross_sharpe)), 'ia-num');
+      cell(tr, f2(num(r.net_sharpe_raw)), 'ia-num');
+      cell(tr, f2(num(r.net_sharpe_gated)), 'ia-num');
+      cell(tr, d3.format('.3f')(num(r.dsr_gated)), 'ia-num');
+      cell(tr, f2(num(r.pbo)), 'ia-num');
+      cell(tr, f0(num(r.keys_evaluated)), 'ia-num');
+      cell(tr, r.status, 'ia-wrap');
+      return tr;
+    }));
+  });
+
+  dash.draw('mkt-body', (el) => {
+    const s = dash.data('market');
+    if (s.status !== 'ok') { failRow(el, s, 3); return; }
+    el.replaceChildren(...s.data.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.measure);
+      cell(tr, r.measure);
+      cell(tr, r.last, 'ia-num');
+      cell(tr, r.context, 'ia-wrap');
+      return tr;
+    }));
+  });
+</script>
